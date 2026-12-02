@@ -14,7 +14,7 @@ Shadow Agent inspects Make.com workflow exports locally in browser memory to sur
 
 Shadow Agent reports **static graph evidence**, not confirmed runtime exploitability or security certification.
 
-| Rule ID | Severity | Evidence Basis | What It Surfaces |
+| Rule ID | Review Priority | Evidence Basis | What It Surfaces |
 | :--- | :--- | :--- | :--- |
 | `CANDIDATE_TRIFECTA_CHAIN` | `HIGH` / `MEDIUM` | `explicit_mapping` / `control_flow_only` | Untrusted input source → LLM processor → outbound sink path. `HIGH` requires explicit IML mapping (`{{...}}`) on both legs; `MEDIUM` indicates control-flow reachability only. |
 | `TAINTED_DYNAMIC_HOST` | `HIGH` | `explicit_mapping` | HTTP module interpolates an IML expression into the **scheme, authority, hostname, or port** with a data-flow path from an untrusted source or LLM. Fixed-host query parameters do not trigger this rule. |
